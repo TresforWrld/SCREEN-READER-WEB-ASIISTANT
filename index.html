@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ANICADE VISION | Advanced AI Screen Reader & Voice Assistant</title>
+  
+  <!-- Open Graph / SEO -->
+  <meta name="description" content="Futuristic screen reader PWA by ANICADE TECH. Captures screen/camera feed, speaks via advanced natural voice, and answers user commands.">
+  <meta property="og:title" content="ANICADE VISION | AI Screen Reader & Voice Assistant">
+  <meta property="og:description" content="Futuristic screen reader PWA. Reads screens, responds to voice commands, and works offline.">
+  <meta property="og:image" content="https://i.imgur.com/UQH2cf2.jpeg">
+  <meta property="og:url" content="https://anicadetech.xyz">
+  
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00BFFF">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/RcBmjWM.png">
+</head>
+<body>
+
+  <!-- Background Animated Rings -->
+  <div class="rings-bg">
+    <div class="ring-el"></div>
+    <div class="ring-el"></div>
+    <div class="ring-el"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand-wrapper">
+      <div class="brand-logo-ring">
+        <img src="https://i.imgur.com/RcBmjWM.png" alt="ANICADE logo" class="brand-logo-img">
+      </div>
+      <a href="#" class="brand-name">ANICADE<span>.</span>VISION</a>
+    </div>
+    
+    <div class="header-status">
+      <div class="status-indicator">
+        <div id="statusDot" class="status-dot active"></div>
+        <span id="statusText">System Ready</span>
+      </div>
+      <button id="btnInstall" class="btn-install-app">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Install App
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+    
+    <!-- LEFT COLUMN: VISION FEED & CAPTIONS -->
+    <div class="column-left">
+      
+      <!-- Visualizer Feed Panel -->
+      <section class="glass-panel">
+        <div class="panel-title">
+          Vision Feed
+          <span id="feedModeLabel">No Input Active</span>
+        </div>
+        
+        <div id="feedBox" class="feed-box">
+          <video id="visionVideo" autoplay playsinline muted></video>
+          <img id="visionImage" alt="Captured Screen Screenshot">
+          
+          <div id="feedPlaceholder" class="feed-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="9" cy="9" r="2"/>
+              <path d="M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+            <div>
+              <h3>Ready to Scan</h3>
+              <p style="margin-top: 6px; font-size: 13px;">Capture PC desktop screen, point mobile camera, or upload a screenshot image to let AI inspect it.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="feed-controls">
+          <button id="btnScreenShare" class="btn-control">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Share Screen
+          </button>
+          
+          <button id="btnCamera" class="btn-control">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Camera Scan
+          </button>
+          
+          <label for="fileInput" class="btn-control file-input-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Upload Image
+          </label>
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+      </section>
+      
+      <!-- Captions Panel -->
+      <section class="glass-panel">
+        <div class="panel-title">AI Caption Log</div>
+        <div id="captionArea" class="caption-area">
+          <div class="caption-message caption-system">[System] Welcome to ANICADE VISION. Provide a screen source, config your Gemini Key, or click the Orb to activate voice control. Try saying "read screen" or "help me".</div>
+        </div>
+      </section>
+    </div>
+    
+    <!-- RIGHT COLUMN: SPEECH ASSISTANT ORB & ADVANCED CONTROLS -->
+    <div class="column-right">
+      
+      <!-- Voice Assistant Orb -->
+      <section class="glass-panel assistant-panel">
+        <div class="panel-title" style="margin-bottom:0; width:100%;">Voice Command Orb</div>
+        
+        <div id="speechOrbContainer" class="speech-orb-container">
+          <div class="speech-orb-ring"></div>
+          <div id="speechOrb" class="speech-orb" title="Click to talk"></div>
+        </div>
+        
+        <h3 id="voiceStatusText" class="voice-status-text">Click Orb to Begin</h3>
+        <p id="voiceSubstatus" class="voice-substatus">Voice Commands are active! Tap or say "read screen".</p>
+        
+        <div class="voice-controls-grid">
+          <!-- Voice Select -->
+          <div class="control-group">
+            <label for="voiceSelect" class="control-label">Advanced Natural Voice</label>
+            <select id="voiceSelect" class="voice-select">
+              <option value="">Loading system voices...</option>
+            </select>
+          </div>
+          
+          <!-- Speed Rate -->
+          <div class="control-group">
+            <label class="control-label">Speech Speed <span id="valRate">1.0x</span></label>
+            <input type="range" id="sliderRate" class="voice-slider" min="0.5" max="2" step="0.1" value="1.0">
+          </div>
+          
+          <!-- Pitch Rate -->
+          <div class="control-group">
+            <label class="control-label">Voice Pitch <span id="valPitch">1.0</span></label>
+            <input type="range" id="sliderPitch" class="voice-slider" min="0.5" max="1.5" step="0.1" value="1.0">
+          </div>
+        </div>
+      </section>
+      
+      <!-- AI Configuration & Features -->
+      <section class="glass-panel ai-config-panel">
+        <div class="panel-title">AI Connect (Gemini)</div>
+        
+        <div class="api-key-wrapper">
+          <input type="password" id="apiKeyInput" class="api-input" placeholder="Enter Gemini API Key...">
+          <button id="btnSaveKey" class="btn-save-key">Save</button>
+        </div>
+        <p style="font-size:12px; color:var(--text-light); margin-top:-8px;">Your key is stored locally in your browser and used only to scan frames.</p>
+        
+        <div class="tools-grid">
+          <div class="tool-card" id="toolSchool">
+            <div class="tool-icon">📚</div>
+            <div class="tool-name">School Query</div>
+            <div class="tool-desc">Read slide/pdf on screen and explain content.</div>
+          </div>
+          
+          <div class="tool-card" id="toolReply">
+            <div class="tool-icon">💬</div>
+            <div class="tool-name">Auto Reply</div>
+            <div class="tool-desc">Draft a quick reply to messages scanned.</div>
+          </div>
+        </div>
+        
+        <div class="control-group" style="margin-top: 8px;">
+          <label class="control-label">Voice Typing Notepad <span id="notebookStatus" style="color:var(--accent);">Ready</span></label>
+          <textarea id="voiceTypingBox" class="voice-typing-box" placeholder="Start voice typing mode to dictate notes here..."></textarea>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button id="btnCopyNote" class="btn-control" style="flex:1; padding:8px 12px; font-size:10px;">Copy Text</button>
+            <button id="btnClearNote" class="btn-control" style="flex:1; padding:8px 12px; font-size:10px; background:rgba(255,23,68,0.05); border-color:rgba(255,23,68,0.2);">Clear</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ANICS README DOCUMENTATION SECTION -->
+    <section class="glass-panel readme-panel">
+      <div class="panel-title">ANICADE VISION Interactive Guide</div>
+      
+      <div class="readme-tabs">
+        <div class="readme-tab active" data-tab="tab-overview">Overview</div>
+        <div class="readme-tab" data-tab="tab-commands">Voice Commands</div>
+        <div class="readme-tab" data-tab="tab-installation">PWA Install</div>
+        <div class="readme-tab" data-tab="tab-api">AI Key Setup</div>
+      </div>
+      
+      <!-- Tab 1: Overview -->
+      <div id="tab-overview" class="readme-content-pane active">
+        <h3 class="readme-title">Next-Gen Screen AI: <span>ANICADE VISION</span></h3>
+        <p class="readme-subtitle">Advanced voice coordination, visual recognition, and infinite utility.</p>
+        <p class="readme-text">
+          Welcome to the next level of screen assistance. <strong>ANICADE VISION</strong> captures whatever you are looking at—on desktop computer screens or mobile phone monitors—and uses advanced AI intelligence to describe, read, analyze, and automate tasks. Designed with the high-tech visual branding of <strong>ANICADE TECH</strong>, it breaks limits on accessibility and speed.
+        </p>
+        
+        <div class="flowchart">
+          <div class="flow-step">
+            <div class="flow-step-num">1</div>
+            <div class="flow-step-text"><strong>Feed Activation</strong>: Enable screen sharing, back/front camera scan, or slide an image in.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">2</div>
+            <div class="flow-step-text"><strong>Voice Trigger</strong>: Call the AI with voice command (e.g. <i>"read screen"</i>) or click the center orb.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">3</div>
+            <div class="flow-step-text"><strong>Cognitive Analysis</strong>: Screen frames are computed by Gemini API (or the smart offline fallback).</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">4</div>
+            <div class="flow-step-text"><strong>Feedback</strong>: The AI synthesizes captions and speaks in a premium natural voice.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Commands -->
+      <div id="tab-commands" class="readme-content-pane">
+        <h3 class="readme-title">Voice Action <span>Directory</span></h3>
+        <p class="readme-text">Say these keywords while the Voice Assistant is active (or click the Voice Command Orb to trigger):</p>
+        
+        <div class="manual-grid">
+          <div class="manual-card">
+            <h4>Reading & Analysis</h4>
+            <ul>
+              <li><strong>"read screen"</strong> - Analyzes feed screenshot and speaks findings.</li>
+              <li><strong>"analyze"</strong> - Summarizes visible paragraphs.</li>
+              <li><strong>"explain"</strong> - Unpacks visual content in detail.</li>
+            </ul>
+          </div>
+          
+          <div class="manual-card">
+            <h4>Work & School Assistance</h4>
+            <ul>
+              <li><strong>"school help [query]"</strong> - Answers academic questions based on screen notes.</li>
+              <li><strong>"auto reply"</strong> - Scans for a chat window and reads out suggested responses.</li>
+              <li><strong>"type [content]"</strong> - Enters voice dictation to copy to clipboards.</li>
+            </ul>
+          </div>
+          
+          <div class="manual-card">
+            <h4>Voice Control Utilities</h4>
+            <ul>
+              <li><strong>"voice typing"</strong> - Switches context into the notebook directly.</li>
+              <li><strong>"stop listening"</strong> - Disables microphone command recognition.</li>
+              <li><strong>"install app"</strong> - Initiates local application installation prompt.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: PWA & Install -->
+      <div id="tab-installation" class="readme-content-pane">
+        <h3 class="readme-title">How to Install <span>on PC & Mobile</span></h3>
+        <p class="readme-text">ANICADE VISION is a Progressive Web App (PWA) that loads instantly and works offline. Follow these guides to install it:</p>
+        
+        <div class="manual-grid">
+          <div class="manual-card">
+            <h4>Desktop (Chrome / Edge / Safari)</h4>
+            <ul>
+              <li>Click the glowing <strong>"Install App"</strong> button in the header bar.</li>
+              <li>Alternatively, click the monitor/install icon in the browser address bar (top right).</li>
+              <li>Select <strong>Install</strong> to add it to your desktop taskbar/applications.</li>
+            </ul>
+          </div>
+          
+          <div class="manual-card">
+            <h4>Mobile (Android Chrome)</h4>
+            <ul>
+              <li>Tap the prompt at the bottom of the screen or the header's <strong>"Install App"</strong> button.</li>
+              <li>If missing, tap the browser's menu (three dots) and select <strong>Add to Home Screen</strong>.</li>
+            </ul>
+          </div>
+          
+          <div class="manual-card">
+            <h4>Mobile (iOS Safari)</h4>
+            <ul>
+              <li>Tap the <strong>Share</strong> button (arrow pointing up at the bottom).</li>
+              <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+              <li>Launch directly from your home screen for immersive, full-screen AI features.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: API & Key -->
+      <div id="tab-api" class="readme-content-pane">
+        <h3 class="readme-title">Connecting <span>Gemini AI Key</span></h3>
+        <p class="readme-text">
+          To unlock the absolute maximum capabilities of screen reading, school problem-solving, and custom replies, input a Google Gemini API Key.
+        </p>
+        <div class="manual-card" style="margin-bottom: 12px; border-color: rgba(198,168,92,0.3);">
+          <h4>Why configure an API Key?</h4>
+          <p style="font-size:13px; color:var(--text-light); line-height:1.6; margin-top:6px;">
+            Without a key, ANICADE VISION operates in <strong>Demo Sandbox Mode</strong>. It uses browser-level speech synthesis and mock screen contexts to simulate operations. 
+            Once you provide a Gemini Key, screen capture frames are processed by Google's multi-modal AI model. This allows the assistant to answer questions about any diagram, code block, math equation, or message screen accurately in real-time.
+          </p>
+        </div>
+        <p class="readme-text">
+          To obtain a free API key, visit the <a href="https://aistudio.google.com/" target="_blank" style="color:var(--accent); text-decoration:underline;">Google AI Studio Dashboard</a>, generate a key, and paste it into the panel above.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-logo">ANICADE<span>.</span>VISION</div>
+    <p style="opacity: 0.65; margin-bottom: 6px;">Futuristic AI Assistive Solutions • Powered by ANICADE TECH</p>
+    <p style="font-size:11px; opacity:0.35;">© 2026 ANICADE TECH. All rights reserved. Zambia</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
